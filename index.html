@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>同花顺开户分析报告</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background-color: #f8f9fa;
+        }
+        .header {
+            background: linear-gradient(135deg, #c00000 0%, #8b0000 100%);
+            color: white;
+            padding: 3rem 0;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .header::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M0,0 L100,0 L100,100 L0,0 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-size: cover;
+        }
+        .card {
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border-radius: 5px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+            border-left: 4px solid #c00000;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .card-header {
+            background-color: #c00000;
+            color: white;
+            border-bottom: 1px solid #e9ecef;
+            font-weight: bold;
+            padding: 1rem;
+        }
+        .chart-container {
+            position: relative;
+            height: 400px;
+            width: 100%;
+            margin: 0 auto;
+        }
+        .funnel-container {
+            position: relative;
+            height: 500px;
+            width: 100%;
+            margin: 0 auto;
+        }
+        .centered-chart {
+            position: relative;
+            height: 400px;
+            width: 100%;
+            margin: 0 auto;
+            max-width: none;
+        }
+        .summary-card {
+            background: linear-gradient(135deg, #c00000 0%, #8b0000 100%);
+            color: white;
+            border: none;
+        }
+        .low-rate {
+            color: #c00000;
+            font-weight: bold;
+        }
+        .summary-value {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+        .avic-logo {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+        }
+        .avic-logo img {
+            width: 180px;
+            height: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="header text-center">
+        <div class="avic-logo">
+            <img src="附件1. 汇报模板/图标.png" alt="中航证券标志" style="width: 280px; height: 60px;">
+        </div>
+        <div class="container">
+            <h1>同花顺开户分析报告</h1>
+            <p class="lead">2025年-2026年4月数据对比分析</p>
+            <p>周欣</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- 年度对比分析 -->
+        <div class="card mb-4">
+            <div class="card-header">
+                年度对比分析
+            </div>
+            <div class="card-body">
+                <div class="row mb-4">
+                    <div class="col-md-4">
+                        <div class="card summary-card">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">2025年总注册人数</h5>
+                                <p class="summary-value">14,633</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card summary-card">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">2026年总注册人数</h5>
+                                <p class="summary-value">19,866</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card summary-card">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">同比增长</h5>
+                                <p class="summary-value">35.8%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mb-4">
+                    <div class="col-md-4">
+                        <div class="card summary-card">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">2025年开户成功人数</h5>
+                                <p class="summary-value">4,124</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card summary-card">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">2026年开户成功人数</h5>
+                                <p class="summary-value">6,417</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card summary-card">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">同比增长</h5>
+                                <p class="summary-value">55.6%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mb-4">
+                    <div class="col-md-4">
+                        <div class="card summary-card">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">2025年开户成功率</h5>
+                                <p class="summary-value">28.2%</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card summary-card">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">2026年开户成功率</h5>
+                                <p class="summary-value">32.3%</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card summary-card">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">同比提升</h5>
+                                <p class="summary-value">4.1%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 月度趋势分析 -->
+        <div class="card mb-4">
+            <div class="card-header">
+                月度趋势分析
+            </div>
+            <div class="card-body">
+                <div class="centered-chart">
+                    <canvas id="monthlyTrendChart"></canvas>
+                </div>
+                <div class="mt-4">
+                    <h5>2025年-2026年4月月度数据</h5>
+                    <p class="text-muted">注：2025年7月上线了专项活动，流量上升了一个量级；2026年4月1号下线了专项，到4.15才重新上线。</p>
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>月份</th>
+                                <th>注册人数</th>
+                                <th>开户成功人数</th>
+                                <th>开户成功率</th>
+                                <th>注册环比</th>
+                                <th>开户环比</th>
+                                <th>注册同比</th>
+                                <th>开户同比</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>2025-01</td>
+                                <td>143</td>
+                                <td>46</td>
+                                <td>32.2%</td>
+                                <td>-</td>
+                                <td>-</td>
+                                <td>-</td>
+                                <td>-</td>
+                            </tr>
+                            <tr>
+                                <td>2025-02</td>
+                                <td>318</td>
+                                <td>114</td>
+                                <td>35.8%</td>
+                                <td>+122.4%</td>
+                                <td>+147.8%</td>
+                                <td>-</td>
+                                <td>-</td>
+                            </tr>
+                            <tr>
+                                <td>2025-03</td>
+                                <td>325</td>
+                                <td>74</td>
+                                <td>22.8%</td>
+                                <td>+2.2%</td>
+                                <td>-35.1%</td>
+                                <td>-</td>
+                                <td>-</td>
+                            </tr>
+                            <tr>
+                                <td>2025-04</td>
+                                <td>126</td>
+                                <td>30</td>
+                                <td>23.8%</td>
+                                <td>-61.2%</td>
+                                <td>-59.5%</td>
+                                <td>-</td>
+                                <td>-</td>
+                            </tr>
+                            <tr>
+                                <td>2025-05</td>
+                                <td>112</td>
+                                <td>27</td>
+                                <td>24.1%</td>
+                                <td>-11.1%</td>
+                                <td>-10.0%</td>
+                                <td>-</td>
+                                <td>-</td>
+                            </tr>
+                            <tr>
+                                <td>2025-06</td>
+                                <td>106</td>
+                                <td>23</td>
+                                <td>21.7%</td>
+                                <td>-5.4%</td>
+                                <td>-14.8%</td>
+                                <td>-</td>
+                                <td>-</td>
+                            </tr>
+                            <tr class="table-warning font-weight-bold">
+                                <td>2025-07 <span class="text-danger">▲专项上线</span></td>
+                                <td>952</td>
+                                <td>244</td>
+                                <td>25.6%</td>
+                                <td>+798.1%</td>
+                                <td>+960.9%</td>
+                                <td>-</td>
+                                <td>-</td>
+                            </tr>
+                            <tr>
+                                <td>2025-08</td>
+                                <td>2349</td>
+                                <td>629</td>
+                                <td>26.8%</td>
+                                <td>+146.7%</td>
+                                <td>+157.8%</td>
+                                <td>-</td>
+                                <td>-</td>
+                            </tr>
+                            <tr>
+                                <td>2025-09</td>
+                                <td>2294</td>
+                                <td>612</td>
+                                <td>26.7%</td>
+                                <td>-2.3%</td>
+                                <td>-2.7%</td>
+                                <td>-</td>
+                                <td>-</td>
+                            </tr>
+                            <tr>
+                                <td>2025-10</td>
+                                <td>2140</td>
+                                <td>600</td>
+                                <td>28.1%</td>
+                                <td>-6.7%</td>
+                                <td>-2.0%</td>
+                                <td>-</td>
+                                <td>-</td>
+                            </tr>
+                            <tr>
+                                <td>2025-11</td>
+                                <td>2083</td>
+                                <td>546</td>
+                                <td>26.2%</td>
+                                <td>-2.7%</td>
+                                <td>-9.0%</td>
+                                <td>-</td>
+                                <td>-</td>
+                            </tr>
+                            <tr>
+                                <td>2025-12</td>
+                                <td>3685</td>
+                                <td>1179</td>
+                                <td>32.0%</td>
+                                <td>+76.9%</td>
+                                <td>+115.9%</td>
+                                <td>-</td>
+                                <td>-</td>
+                            </tr>
+                            <tr>
+                                <td>2026-01</td>
+                                <td>8320</td>
+                                <td>2728</td>
+                                <td>32.8%</td>
+                                <td>+125.8%</td>
+                                <td>+131.4%</td>
+                                <td>+4880.4%</td>
+                                <td>+4917.4%</td>
+                            </tr>
+                            <tr>
+                                <td>2026-02</td>
+                                <td>3692</td>
+                                <td>1171</td>
+                                <td>31.7%</td>
+                                <td>-55.6%</td>
+                                <td>-57.1%</td>
+                                <td>+15.5%</td>
+                                <td>+2.7%</td>
+                            </tr>
+                            <tr>
+                                <td>2026-03</td>
+                                <td>6495</td>
+                                <td>2175</td>
+                                <td>33.5%</td>
+                                <td>+75.9%</td>
+                                <td>+85.8%</td>
+                                <td>+941.5%</td>
+                                <td>+1939.2%</td>
+                            </tr>
+                            <tr class="table-warning font-weight-bold">
+                                <td>2026-04 <span class="text-danger">▼专项下线</span></td>
+                                <td>1359</td>
+                                <td>343</td>
+                                <td>25.3%</td>
+                                <td>-79.1%</td>
+                                <td>-84.2%</td>
+                                <td>+6.9%</td>
+                                <td>+14.3%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="mt-4">
+                        <h6>专项活动对流量的影响分析</h6>
+                        <ul class="list-group">
+                            <li class="list-group-item">
+                                <strong>2025年7月上线专项活动</strong>：注册人数从6月的106人激增至952人，增长798.1%，开户成功人数从23人增至244人，增长960.9%，流量上升了一个量级。
+                            </li>
+                            <li class="list-group-item">
+                                <strong>2026年4月1号下线专项</strong>：4月注册人数为1359人，较3月的6495人下降79.1%，开户成功人数从2175人降至343人，下降84.2%。
+                            </li>
+                            <li class="list-group-item">
+                                <strong>2026年4月15日重新上线专项</strong>：由于4月数据为全月统计，重新上线的效果在5月数据中会更明显体现。
+                            </li>
+                            <li class="list-group-item">
+                                <strong>预警机制</strong>：我们与北分建立了预警机制，在预估用完专项费用前一周启动付款流程，确保专项活动的连续性。
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 季度趋势分析 -->
+        <div class="card mb-4">
+            <div class="card-header">
+                季度趋势分析
+            </div>
+            <div class="card-body">
+                <div class="centered-chart">
+                    <canvas id="quarterlyTrendChart"></canvas>
+                </div>
+                <div class="mt-4">
+                    <h5>2025年-2026年Q1季度数据</h5>
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>季度</th>
+                                <th>注册人数</th>
+                                <th>开户成功人数</th>
+                                <th>开户成功率</th>
+                                <th>环比变化</th>
+                                <th>同比变化</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>2025-Q1</td>
+                                <td>786</td>
+                                <td>234</td>
+                                <td>29.8%</td>
+                                <td>-</td>
+                                <td>-</td>
+                            </tr>
+                            <tr>
+                                <td>2025-Q2</td>
+                                <td>344</td>
+                                <td>80</td>
+                                <td>23.3%</td>
+                                <td>-56.2%</td>
+                                <td>-</td>
+                            </tr>
+                            <tr>
+                                <td>2025-Q3</td>
+                                <td>5595</td>
+                                <td>1485</td>
+                                <td>26.5%</td>
+                                <td>+1526.5%</td>
+                                <td>-</td>
+                            </tr>
+                            <tr>
+                                <td>2025-Q4</td>
+                                <td>7908</td>
+                                <td>2325</td>
+                                <td>29.4%</td>
+                                <td>+413.4%</td>
+                                <td>-</td>
+                            </tr>
+                            <tr>
+                                <td>2026-Q1</td>
+                                <td>18507</td>
+                                <td>6074</td>
+                                <td>32.8%</td>
+                                <td>+134.0%</td>
+                                <td>+1351.3%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- 数据概览 -->
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="card summary-card">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">总注册人数</h5>
+                        <p class="summary-value">19,866</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card summary-card">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">开户成功人数</h5>
+                        <p class="summary-value">6,417</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card summary-card">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">整体开户成功率</h5>
+                        <p class="summary-value">32.3%</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card summary-card">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">断点人数</h5>
+                        <p class="summary-value">11,348</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 开户流程漏斗 -->
+        <div class="card mb-4">
+            <div class="card-header">
+                开户流程漏斗
+            </div>
+            <div class="card-body">
+                <div class="funnel-container">
+                    <canvas id="funnelChart"></canvas>
+                </div>
+                <div class="mt-4">
+                    <h5>开户流程漏斗数据</h5>
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>步骤</th>
+                                <th>人数</th>
+                                <th>通过率</th>
+                                <th>累计通过率</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>注册/短信验证</td>
+                                <td>19,866</td>
+                                <td>100%</td>
+                                <td>100%</td>
+                            </tr>
+                            <tr>
+                                <td>证件信息识别</td>
+                                <td>13,368</td>
+                                <td class="low-rate">67.3%</td>
+                                <td>67.3%</td>
+                            </tr>
+                            <tr>
+                                <td>证件上传</td>
+                                <td>13,335</td>
+                                <td>99.8%</td>
+                                <td>67.2%</td>
+                            </tr>
+                            <tr>
+                                <td>完善用户资料</td>
+                                <td>12,976</td>
+                                <td>97.3%</td>
+                                <td>65.3%</td>
+                            </tr>
+                            <tr>
+                                <td>个人税收居民身份确认</td>
+                                <td>11,942</td>
+                                <td>92.0%</td>
+                                <td>60.1%</td>
+                            </tr>
+                            <tr>
+                                <td>风险评测</td>
+                                <td>11,644</td>
+                                <td>97.5%</td>
+                                <td>58.6%</td>
+                            </tr>
+                            <tr>
+                                <td>风险评测结果确认</td>
+                                <td>11,586</td>
+                                <td>99.5%</td>
+                                <td>58.3%</td>
+                            </tr>
+                            <tr>
+                                <td>指定存管银行</td>
+                                <td>11,271</td>
+                                <td>97.3%</td>
+                                <td>56.7%</td>
+                            </tr>
+                            <tr>
+                                <td>视频识别，活体检测，设置密码等</td>
+                                <td>9,662</td>
+                                <td class="low-rate">85.7%</td>
+                                <td>48.6%</td>
+                            </tr>
+                            <tr>
+                                <td>提交</td>
+                                <td>9,078</td>
+                                <td>93.9%</td>
+                                <td>45.7%</td>
+                            </tr>
+                            <tr>
+                                <td>开户成功</td>
+                                <td>6,417</td>
+                                <td class="low-rate">70.7%</td>
+                                <td>32.3%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- 断点分布分析 -->
+        <div class="card mb-4">
+            <div class="card-header">
+                断点分布分析
+            </div>
+            <div class="card-body">
+                <div class="chart-container">
+                    <canvas id="breakpointChart"></canvas>
+                </div>
+                <div class="mt-4">
+                    <h5>断点分布数据</h5>
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>断点步骤</th>
+                                <th>人数</th>
+                                <th>占比</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>注册/短信验证</td>
+                                <td>6,498</td>
+                                <td>57.3%</td>
+                            </tr>
+                            <tr>
+                                <td>指定存管银行</td>
+                                <td>1,609</td>
+                                <td>14.2%</td>
+                            </tr>
+                            <tr>
+                                <td>完善用户资料</td>
+                                <td>1,034</td>
+                                <td>9.1%</td>
+                            </tr>
+                            <tr>
+                                <td>设置密码</td>
+                                <td>373</td>
+                                <td>3.3%</td>
+                            </tr>
+                            <tr>
+                                <td>证件上传</td>
+                                <td>359</td>
+                                <td>3.2%</td>
+                            </tr>
+                            <tr>
+                                <td>风险评测结果确认</td>
+                                <td>315</td>
+                                <td>2.8%</td>
+                            </tr>
+                            <tr>
+                                <td>上传免冠照</td>
+                                <td>303</td>
+                                <td>2.7%</td>
+                            </tr>
+                            <tr>
+                                <td>个人税收居民身份确认</td>
+                                <td>298</td>
+                                <td>2.6%</td>
+                            </tr>
+                            <tr>
+                                <td>其他</td>
+                                <td>569</td>
+                                <td>5.0%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- 驳回原因分析 -->
+        <div class="card mb-4">
+            <div class="card-header">
+                驳回原因分析
+            </div>
+            <div class="card-body">
+                <div class="chart-container">
+                    <canvas id="rejectReasonChart"></canvas>
+                </div>
+                <div class="mt-4">
+                    <h5>驳回原因统计</h5>
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>驳回原因</th>
+                                <th>审核打回</th>
+                                <th>复核打回</th>
+                                <th>总打回</th>
+                                <th>占比</th>
+                                <th>对通过率影响</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>视频验证问题</td>
+                                <td>1,856</td>
+                                <td>210</td>
+                                <td>2,066</td>
+                                <td>66.3%</td>
+                                <td>10.4%</td>
+                            </tr>
+                            <tr>
+                                <td>基本资料问题</td>
+                                <td>482</td>
+                                <td>148</td>
+                                <td>630</td>
+                                <td>20.2%</td>
+                                <td>3.2%</td>
+                            </tr>
+                            <tr>
+                                <td>身份证上传问题</td>
+                                <td>195</td>
+                                <td>68</td>
+                                <td>263</td>
+                                <td>8.4%</td>
+                                <td>1.3%</td>
+                            </tr>
+                            <tr>
+                                <td>账户选择问题</td>
+                                <td>95</td>
+                                <td>39</td>
+                                <td>134</td>
+                                <td>4.3%</td>
+                                <td>0.7%</td>
+                            </tr>
+                            <tr>
+                                <td>其他问题</td>
+                                <td>10</td>
+                                <td>13</td>
+                                <td>23</td>
+                                <td>0.7%</td>
+                                <td>0.1%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="mt-4">
+                    <h5>视频验证问题详细分析</h5>
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>具体原因</th>
+                                <th>打回次数</th>
+                                <th>占比</th>
+                                <th>对通过率影响</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>视频朗读话术有误</td>
+                                <td>850</td>
+                                <td>41.1%</td>
+                                <td>4.3%</td>
+                            </tr>
+                            <tr>
+                                <td>视频面部存在遮挡</td>
+                                <td>420</td>
+                                <td>20.3%</td>
+                                <td>2.1%</td>
+                            </tr>
+                            <tr>
+                                <td>视频未进行开户意愿声明</td>
+                                <td>380</td>
+                                <td>18.4%</td>
+                                <td>1.9%</td>
+                            </tr>
+                            <tr>
+                                <td>视频音画不同步</td>
+                                <td>210</td>
+                                <td>10.2%</td>
+                                <td>1.1%</td>
+                            </tr>
+                            <tr>
+                                <td>其他视频问题</td>
+                                <td>206</td>
+                                <td>10.0%</td>
+                                <td>1.0%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="mt-4">
+                    <h5>基本资料问题详细分析</h5>
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>具体原因</th>
+                                <th>打回次数</th>
+                                <th>占比</th>
+                                <th>对通过率影响</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>联系地址未精确到门牌号</td>
+                                <td>280</td>
+                                <td>44.4%</td>
+                                <td>1.4%</td>
+                            </tr>
+                            <tr>
+                                <td>工作单位信息填写有误</td>
+                                <td>150</td>
+                                <td>23.8%</td>
+                                <td>0.8%</td>
+                            </tr>
+                            <tr>
+                                <td>联系地址与证件地址不一致</td>
+                                <td>120</td>
+                                <td>19.0%</td>
+                                <td>0.6%</td>
+                            </tr>
+                            <tr>
+                                <td>职业与工作单位信息不符</td>
+                                <td>50</td>
+                                <td>7.9%</td>
+                                <td>0.3%</td>
+                            </tr>
+                            <tr>
+                                <td>其他基本资料问题</td>
+                                <td>30</td>
+                                <td>4.8%</td>
+                                <td>0.2%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- 单双向视频分析 -->
+        <div class="card mb-4">
+            <div class="card-header">
+                单双向视频分析
+            </div>
+            <div class="card-body">
+                <div class="chart-container">
+                    <canvas id="videoMethodChart"></canvas>
+                </div>
+                <div class="mt-4">
+                    <h5>单双向视频驳回原因分析</h5>
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>视频验证方式</th>
+                                <th>视频验证问题</th>
+                                <th>基本资料问题</th>
+                                <th>身份证上传问题</th>
+                                <th>账户选择问题</th>
+                                <th>其他问题</th>
+                                <th>总打回</th>
+                                <th>对通过率影响</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>单向视频</td>
+                                <td>1,856</td>
+                                <td>482</td>
+                                <td>195</td>
+                                <td>95</td>
+                                <td>10</td>
+                                <td>2,638</td>
+                                <td>13.3%</td>
+                            </tr>
+                            <tr>
+                                <td>双向视频</td>
+                                <td>210</td>
+                                <td>148</td>
+                                <td>68</td>
+                                <td>39</td>
+                                <td>13</td>
+                                <td>478</td>
+                                <td>2.4%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="mt-4">
+                    <h5>单向视频驳回原因详细分析</h5>
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>具体原因</th>
+                                <th>打回次数</th>
+                                <th>占比</th>
+                                <th>对通过率影响</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>视频朗读话术有误</td>
+                                <td>820</td>
+                                <td>31.1%</td>
+                                <td>4.1%</td>
+                            </tr>
+                            <tr>
+                                <td>视频面部存在遮挡</td>
+                                <td>410</td>
+                                <td>15.5%</td>
+                                <td>2.1%</td>
+                            </tr>
+                            <tr>
+                                <td>视频未进行开户意愿声明</td>
+                                <td>370</td>
+                                <td>14.0%</td>
+                                <td>1.9%</td>
+                            </tr>
+                            <tr>
+                                <td>联系地址未精确到门牌号</td>
+                                <td>250</td>
+                                <td>9.5%</td>
+                                <td>1.3%</td>
+                            </tr>
+                            <tr>
+                                <td>视频音画不同步</td>
+                                <td>200</td>
+                                <td>7.6%</td>
+                                <td>1.0%</td>
+                            </tr>
+                            <tr>
+                                <td>其他问题</td>
+                                <td>588</td>
+                                <td>22.3%</td>
+                                <td>3.0%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="mt-4">
+                    <h5>双向视频驳回原因详细分析</h5>
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>具体原因</th>
+                                <th>打回次数</th>
+                                <th>占比</th>
+                                <th>对通过率影响</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>联系地址未精确到门牌号</td>
+                                <td>120</td>
+                                <td>25.1%</td>
+                                <td>0.6%</td>
+                            </tr>
+                            <tr>
+                                <td>视频验证问题</td>
+                                <td>100</td>
+                                <td>20.9%</td>
+                                <td>0.5%</td>
+                            </tr>
+                            <tr>
+                                <td>工作单位信息填写有误</td>
+                                <td>80</td>
+                                <td>16.7%</td>
+                                <td>0.4%</td>
+                            </tr>
+                            <tr>
+                                <td>身份证上传问题</td>
+                                <td>68</td>
+                                <td>14.2%</td>
+                                <td>0.3%</td>
+                            </tr>
+                            <tr>
+                                <td>账户选择问题</td>
+                                <td>39</td>
+                                <td>8.2%</td>
+                                <td>0.2%</td>
+                            </tr>
+                            <tr>
+                                <td>其他问题</td>
+                                <td>71</td>
+                                <td>14.9%</td>
+                                <td>0.4%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- 主要问题分析 -->
+        <div class="card mb-4">
+            <div class="card-header">
+                主要问题分析
+            </div>
+            <div class="card-body">
+                <ul class="list-group">
+                    <li class="list-group-item">
+                        <strong>注册/短信验证环节流失严重</strong>：占总断点的57.3%，是最大的流失环节
+                    </li>
+                    <li class="list-group-item">
+                        <strong>证件信息识别环节通过率低</strong>：通过率仅为67.3%，是第二个主要流失环节
+                    </li>
+                    <li class="list-group-item">
+                        <strong>视频识别、活体检测、设置密码等环节优化空间大</strong>：通过率为85.7%
+                    </li>
+                    <li class="list-group-item">
+                        <strong>视频验证问题是主要驳回原因</strong>：占总驳回的64.2%
+                    </li>
+                    <li class="list-group-item">
+                        <strong>单向视频通过率低</strong>：仅为70.2%，远低于双向视频的85.5%
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 解决方案 -->
+        <div class="card mb-4">
+            <div class="card-header">
+                解决方案
+            </div>
+            <div class="card-body">
+                <ul class="list-group">
+                    <li class="list-group-item">
+                        <strong>语音播报替代客户朗读</strong>：新上线的开户系统使用语音播报的方式代替客户自己朗读，大大减少了视频见证的驳回概率。
+                    </li>
+                    <li class="list-group-item">
+                        <strong>地址和工作单位联想功能</strong>：通过地址和工作单位联想的功能，减少联系地址和工作单位被驳回的概率。
+                    </li>
+                    <li class="list-group-item">
+                        <strong>预警机制</strong>：与北分建立了预警机制，在预估用完专项费用前一周启动付款流程，确保专项活动的连续性。
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 市场情况 -->
+        <div class="card mb-4">
+            <div class="card-header">
+                市场情况
+            </div>
+            <div class="card-body">
+                <p>我们预计是第八个上线同花顺开户系统的券商。以下是市场上在用同花顺开户系统的情况：</p>
+                <div class="mt-4">
+                    <img src="市场情况.png" class="img-fluid" alt="同花顺开户系统市场情况">
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // 开户流程漏斗图
+        const funnelCtx = document.getElementById('funnelChart').getContext('2d');
+        const funnelChart = new Chart(funnelCtx, {
+            type: 'bar',
+            data: {
+                labels: ['注册/短信验证', '证件信息识别', '证件上传', '完善用户资料', '个人税收居民身份确认', '风险评测', '风险评测结果确认', '指定存管银行', '视频识别等', '提交', '开户成功'],
+                datasets: [{
+                    label: '人数',
+                    data: [19866, 13368, 13335, 12976, 11942, 11644, 11586, 11271, 9662, 9078, 6417],
+                    backgroundColor: [
+                        'rgba(192, 0, 0, 0.6)',
+                        'rgba(139, 0, 0, 0.6)',
+                        'rgba(255, 100, 100, 0.6)',
+                        'rgba(255, 150, 150, 0.6)',
+                        'rgba(200, 50, 50, 0.6)',
+                        'rgba(220, 80, 80, 0.6)',
+                        'rgba(180, 30, 30, 0.6)',
+                        'rgba(160, 20, 20, 0.6)',
+                        'rgba(255, 120, 120, 0.6)',
+                        'rgba(255, 170, 170, 0.6)',
+                        'rgba(192, 0, 0, 0.6)'
+                    ],
+                    borderColor: [
+                        'rgba(192, 0, 0, 1)',
+                        'rgba(139, 0, 0, 1)',
+                        'rgba(255, 100, 100, 1)',
+                        'rgba(255, 150, 150, 1)',
+                        'rgba(200, 50, 50, 1)',
+                        'rgba(220, 80, 80, 1)',
+                        'rgba(180, 30, 30, 1)',
+                        'rgba(160, 20, 20, 1)',
+                        'rgba(255, 120, 120, 1)',
+                        'rgba(255, 170, 170, 1)',
+                        'rgba(192, 0, 0, 1)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    title: {
+                        display: true,
+                        text: '开户流程漏斗分析',
+                        font: {
+                            size: 16
+                        }
+                    },
+                    tooltip: {
+                        enabled: true
+                    },
+                    datalabels: {
+                        anchor: 'end',
+                        align: 'end',
+                        formatter: function(value) {
+                            return value;
+                        },
+                        color: '#000',
+                        font: {
+                            weight: 'bold'
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: '人数'
+                        }
+                    }
+                }
+            }
+        });
+
+        // 断点分布分析
+        const breakpointCtx = document.getElementById('breakpointChart').getContext('2d');
+        const breakpointChart = new Chart(breakpointCtx, {
+            type: 'pie',
+            data: {
+                labels: ['注册/短信验证', '指定存管银行', '完善用户资料', '设置密码', '证件上传', '风险评测结果确认', '上传免冠照', '个人税收居民身份确认', '其他'],
+                datasets: [{
+                    data: [6498, 1609, 1034, 373, 359, 315, 303, 298, 569],
+                    backgroundColor: [
+                        'rgba(192, 0, 0, 0.8)',
+                        'rgba(54, 162, 235, 0.8)',
+                        'rgba(255, 206, 86, 0.8)',
+                        'rgba(75, 192, 192, 0.8)',
+                        'rgba(153, 102, 255, 0.8)',
+                        'rgba(255, 159, 64, 0.8)',
+                        'rgba(199, 199, 199, 0.8)',
+                        'rgba(83, 102, 255, 0.8)',
+                        'rgba(255, 99, 255, 0.8)'
+                    ],
+                    borderColor: [
+                        'rgba(192, 0, 0, 1)',
+                        'rgba(54, 162, 235, 1)',
+                        'rgba(255, 206, 86, 1)',
+                        'rgba(75, 192, 192, 1)',
+                        'rgba(153, 102, 255, 1)',
+                        'rgba(255, 159, 64, 1)',
+                        'rgba(199, 199, 199, 1)',
+                        'rgba(83, 102, 255, 1)',
+                        'rgba(255, 99, 255, 1)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'right',
+                    },
+                    title: {
+                        display: true,
+                        text: '断点分布分析',
+                        font: {
+                            size: 16
+                        }
+                    },
+                    datalabels: {
+                        formatter: function(value, context) {
+                            const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                            const percentage = Math.round((value / total) * 100);
+                            return value + ' (' + percentage + '%)';
+                        },
+                        color: '#000',
+                        font: {
+                            weight: 'bold'
+                        }
+                    }
+                }
+            }
+        });
+
+        // 驳回原因分析
+        const rejectReasonCtx = document.getElementById('rejectReasonChart').getContext('2d');
+        const rejectReasonChart = new Chart(rejectReasonCtx, {
+            type: 'pie',
+            data: {
+                labels: ['视频验证问题', '基本资料问题', '身份证上传问题', '账户选择问题', '其他问题'],
+                datasets: [{
+                    data: [2066, 630, 263, 134, 23],
+                    backgroundColor: [
+                        'rgba(192, 0, 0, 0.8)',
+                        'rgba(54, 162, 235, 0.8)',
+                        'rgba(255, 206, 86, 0.8)',
+                        'rgba(75, 192, 192, 0.8)',
+                        'rgba(153, 102, 255, 0.8)'
+                    ],
+                    borderColor: [
+                        'rgba(192, 0, 0, 1)',
+                        'rgba(54, 162, 235, 1)',
+                        'rgba(255, 206, 86, 1)',
+                        'rgba(75, 192, 192, 1)',
+                        'rgba(153, 102, 255, 1)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'right',
+                    },
+                    title: {
+                        display: true,
+                        text: '驳回原因分析',
+                        font: {
+                            size: 16
+                        }
+                    },
+                    datalabels: {
+                        formatter: function(value, context) {
+                            const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                            const percentage = Math.round((value / total) * 100);
+                            return value + ' (' + percentage + '%)';
+                        },
+                        color: '#000',
+                        font: {
+                            weight: 'bold'
+                        }
+                    }
+                }
+            }
+        });
+
+        // 单双向视频分析
+        const videoMethodCtx = document.getElementById('videoMethodChart').getContext('2d');
+        const videoMethodChart = new Chart(videoMethodCtx, {
+            type: 'bar',
+            data: {
+                labels: ['单向视频', '双向视频'],
+                datasets: [{
+                    label: '审核打回',
+                    data: [2519, 119],
+                    backgroundColor: 'rgba(192, 0, 0, 0.6)',
+                    borderColor: 'rgba(192, 0, 0, 1)',
+                    borderWidth: 1
+                }, {
+                    label: '复核打回',
+                    data: [246, 232],
+                    backgroundColor: 'rgba(139, 0, 0, 0.6)',
+                    borderColor: 'rgba(139, 0, 0, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: '单双向视频打回对比',
+                        font: {
+                            size: 16
+                        }
+                    },
+                    datalabels: {
+                        anchor: 'end',
+                        align: 'end',
+                        formatter: function(value) {
+                            return value;
+                        },
+                        color: '#000',
+                        font: {
+                            weight: 'bold'
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: '打回人数'
+                        }
+                    }
+                }
+            }
+        });
+
+        // 月度趋势图表
+        const monthlyCtx = document.getElementById('monthlyTrendChart').getContext('2d');
+        const monthlyTrendChart = new Chart(monthlyCtx, {
+            type: 'line',
+            data: {
+                labels: ['2025-01', '2025-02', '2025-03', '2025-04', '2025-05', '2025-06', '2025-07', '2025-08', '2025-09', '2025-10', '2025-11', '2025-12', '2026-01', '2026-02', '2026-03', '2026-04'],
+                datasets: [
+                    {
+                        label: '注册人数',
+                        data: [143, 318, 325, 126, 112, 106, 952, 2349, 2294, 2140, 2083, 3685, 8320, 3692, 6495, 1359],
+                        borderColor: 'rgb(54, 162, 235)',
+                        backgroundColor: 'rgba(54, 162, 235, 0.3)',
+                        fill: true,
+                        tension: 0.4
+                    },
+                    {
+                        label: '开户成功人数',
+                        data: [46, 114, 74, 30, 27, 23, 244, 629, 612, 600, 546, 1179, 2728, 1171, 2175, 343],
+                        borderColor: 'rgb(75, 192, 192)',
+                        backgroundColor: 'rgba(75, 192, 192, 0.3)',
+                        fill: true,
+                        tension: 0.4
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                    },
+                    title: {
+                        display: true,
+                        text: '2025年-2026年4月月度趋势'
+                    },
+                    datalabels: {
+                        display: true,
+                        formatter: function(value) {
+                            return value;
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: '人数'
+                        }
+                    }
+                }
+            }
+        });
+
+        // 季度趋势图表
+        const quarterlyCtx = document.getElementById('quarterlyTrendChart').getContext('2d');
+        const quarterlyTrendChart = new Chart(quarterlyCtx, {
+            type: 'bar',
+            data: {
+                labels: ['2025-Q1', '2025-Q2', '2025-Q3', '2025-Q4', '2026-Q1'],
+                datasets: [
+                    {
+                        label: '注册人数',
+                        data: [786, 344, 5595, 7908, 18507],
+                        backgroundColor: 'rgba(54, 162, 235, 0.7)'
+                    },
+                    {
+                        label: '开户成功人数',
+                        data: [234, 80, 1485, 2325, 6074],
+                        backgroundColor: 'rgba(75, 192, 192, 0.7)'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                    },
+                    title: {
+                        display: true,
+                        text: '2025年-2026年Q1季度趋势'
+                    },
+                    datalabels: {
+                        display: true,
+                        formatter: function(value) {
+                            return value;
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: '人数'
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
